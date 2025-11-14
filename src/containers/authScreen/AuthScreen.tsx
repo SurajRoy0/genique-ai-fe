@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { ReactNode, Suspense, useEffect, useState } from "react";
 
 
@@ -18,8 +18,10 @@ const AuthScreenContent = ({ initialForm, children }: { initialForm?: 'login' | 
     const handleFormModeChange = (mode: 'login' | 'register' | 'reset_password') => {
         setFormMode(mode)
     }
-    const searchParams = useSearchParams();
-    const site = searchParams.get('site');
+    // const searchParams = useSearchParams();
+    const params = useParams();
+    const site = params?.site;
+    console.log("site", site, params);
     const [open, setOpen] = useState(false);
 
     useEffect(() => {

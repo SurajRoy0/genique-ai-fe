@@ -5,15 +5,15 @@ import { generateImageFromSchema } from "@/utils/formsSchemas"
 import { errorToast, successToast } from "@/utils/toasters"
 import { rehydrateUser } from "@/utils/userCookiesHandlers"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useSearchParams } from "next/navigation"
+import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 
 export const useMedia = () => {
-    const searchParams = useSearchParams();
-    const modelId = searchParams.get('modelId');
+    const params = useParams();
+    const modelId = params?.modelId;
     const trainedModels = modelStore(state => state.models)
 
     const [galleryLoading, setGalleryLoading] = useState(false)
@@ -24,7 +24,7 @@ export const useMedia = () => {
     const generateImageForm = useForm<z.infer<typeof generateImageFromSchema>>({
         resolver: zodResolver(generateImageFromSchema),
         defaultValues: {
-            model: modelId || "black-forest-labs/flux-schnell",
+            model: modelId as string || "black-forest-labs/flux-schnell",
             prompt: "",
             guidance: 3.5,
             num_outputs: 1,
@@ -93,7 +93,7 @@ export const useMedia = () => {
         }
 
         try {
-            const { data, success, message, statusCode } = await post("/media/generate-images", payload);
+            const { data, success, message } = await post("/media/generate-images", payload);
             if (success && data?.images) {
                 setData(data.images);
                 successToast("Success!", message);
@@ -110,7 +110,7 @@ export const useMedia = () => {
     const fetchImages = async () => {
         setGalleryLoading(true)
         try {
-            const { data, success, message, statusCode } = await get(`/media/images?albumId=${selectedAlbum?._id || ''}&page=1&limit=10`);
+            const { data, success, message } = await get(`/media/images?albumId=${selectedAlbum?._id || ''}&page=1&limit=10`);
             if (success && data?.images) {
                 setImages(data.images);
                 setTotalImages(data.totalImages)

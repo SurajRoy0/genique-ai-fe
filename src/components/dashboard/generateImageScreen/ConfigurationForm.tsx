@@ -46,9 +46,9 @@ const ConfigurationForm: React.FC = () => {
             <div className='h-full space-y-4'>
                 <TooltipProvider>
                     <Form {...generateImageForm}>
-                        <form onSubmit={generateImageForm.handleSubmit(onGenerateImageSubmit)} className="space-y-4">
+                        <form onSubmit={generateImageForm.handleSubmit(onGenerateImageSubmit as any)} className="space-y-4">
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="model"
                                 render={({ field }) => (
                                     <FormItem>
@@ -82,7 +82,7 @@ const ConfigurationForm: React.FC = () => {
                             />
                             <div className='grid grid-cols-2 gap-4'>
                                 <FormField
-                                    control={generateImageForm.control}
+                                    control={generateImageForm.control as any}
                                     name="aspect_ratio"
                                     render={({ field }) => (
                                         <FormItem>
@@ -118,7 +118,7 @@ const ConfigurationForm: React.FC = () => {
                                     )}
                                 />
                                 <FormField
-                                    control={generateImageForm.control}
+                                    control={generateImageForm.control as any}
                                     name="num_outputs"
                                     render={({ field }) => (
                                         <FormItem>
@@ -150,7 +150,7 @@ const ConfigurationForm: React.FC = () => {
                             </div>
 
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="guidance"
                                 render={({ field }) => (
                                     <FormItem>
@@ -176,7 +176,7 @@ const ConfigurationForm: React.FC = () => {
                             />
 
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="output_quality"
                                 render={({ field }) => (
                                     <FormItem>
@@ -201,7 +201,7 @@ const ConfigurationForm: React.FC = () => {
                             />
 
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="num_inference_steps"
                                 render={({ field }) => (
                                     <FormItem>
@@ -229,7 +229,7 @@ const ConfigurationForm: React.FC = () => {
                             />
 
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="output_format"
                                 render={({ field }) => (
                                     <FormItem>
@@ -259,7 +259,7 @@ const ConfigurationForm: React.FC = () => {
                             />
 
                             <FormField
-                                control={generateImageForm.control}
+                                control={generateImageForm.control as any}
                                 name="prompt"
                                 render={({ field }) => (
                                     <FormItem>
