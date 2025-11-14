@@ -7,7 +7,7 @@ import { patch, post } from "@/utils/apiHandlers";
 import { useRouter } from "next/navigation";
 import { errorToast, successToast } from "@/utils/toasters";
 import { IResponse } from "@/interfaces/Response.interfaces";
-import { handleLoginData, handleLogoutData, rehydrateUser } from "@/utils/userCookiesHandlers";
+import { handleLoginData, handleLogoutData, } from "@/utils/userCookiesHandlers";
 import { loginFormSchema, profileUpdateSchema, registerFormSchema } from "@/utils/formsSchemas";
 import { userStore } from "@/store/useStore";
 
