@@ -4,14 +4,13 @@ import { get } from './apiHandlers';
 import { errorToast } from './toasters';
 import { IUser } from '@/interfaces';
 
-const option = {
-  expires: 7, // expires in 7 days (you can change if needed)
-  sameSite: 'Lax', 
-  secure: process.env.NODE_ENV === 'production',
-}
 
-export const handleLoginData = (userData: {user:IUser}) => {
+
+export const handleLoginData = (userData: {user:IUser, accessToken: string, refreshToken: string}) => {
+
   Cookies.set('clientUserData', JSON.stringify(userData.user));
+  Cookies.set('accessToken', userData.accessToken);
+  Cookies.set('refreshToken', userData.refreshToken);
   const setUser = userStore.getState().setUser;
   setUser(userData.user);
 };
@@ -20,6 +19,8 @@ export const handleLogoutData = () => {
   Cookies.remove('clientUserData');
   const resetUser = userStore.getState().resetUser;
   resetUser();
+  Cookies.remove('accessToken');
+  Cookies.remove('refreshToken');
 };
 
 export const rehydrateUser = async (fetchFresh = false) => {
