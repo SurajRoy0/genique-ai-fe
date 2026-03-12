@@ -51,10 +51,7 @@ A modern, responsive Next.js frontend application for the Gallery AI platform. C
 - **React Hook Form** - Form handling with validation
 - **Zod** - Schema validation
 
-### Authentication & Storage
-- **Supabase Auth** - User authentication
-- **Supabase Database** - PostgreSQL database
-- **Supabase Storage** - File storage
+
 
 ### External Integrations
 - **Replicate AI** - AI model training and generation
@@ -67,7 +64,6 @@ Before running this project, ensure you have:
 
 - **Node.js** (v20.x recommended, v18+ supported)
 - **npm, yarn, or pnpm** package manager
-- **Supabase account** for database and authentication
 - **Replicate account** for AI model integration
 - **Stripe account** for payments (optional)
 - **Resend account** for emails (optional)
@@ -96,10 +92,6 @@ pnpm install
 Create a `.env.local` file in the root directory:
 
 ```env
-# Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
 # Replicate AI Configuration
 REPLICATE_API_TOKEN=your_replicate_api_token
@@ -118,16 +110,6 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
 ```
 
 ### 4. Database Setup
-
-1. **Create Supabase Project**
-   - Go to [supabase.com](https://supabase.com)
-   - Create a new project
-   - Note down your project URL and anon key
-
-2. **Set Up Database Schema**
-   - Run the SQL queries from `supabase-queries.md` in your Supabase SQL editor
-   - Set up Row Level Security (RLS) policies
-   - Create storage buckets for images
 
 3. **Configure Storage**
    - Create a `generated_images` bucket
@@ -326,6 +308,5 @@ For support and questions:
 
 - **Next.js Team** - Amazing React framework
 - **Vercel** - Deployment platform
-- **Supabase** - Backend as a service
 - **Replicate** - AI model hosting
 - **Shadcn/ui** - Beautiful component library
